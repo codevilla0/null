@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — NULL</title>
+<meta name="description" content="NULL collects nothing. Your photos stay encrypted on your own phone. How the app stores and protects your data, in plain language.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="assets/null-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/null-icon.png" alt="" width="30" height="30">NULL <small>The Minimal Vault</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="opt" href="./#how">How it works</a>
+      <a class="opt" href="./#safety">Safety</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="./#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<article class="doc">
+  <h1>Privacy Policy</h1>
+  <p class="meta">
+    NULL — The Minimal Vault (Android)<br>
+    Effective 5 December 2026 · applies to version 1.0.5 and later<br>
+    Publisher: <span class="placeholder">[Publisher Name]</span> · Contact: <span class="placeholder">[Contact Email]</span>
+  </p>
+
+  <p class="summary"><b>The short version:</b> NULL collects nothing. It doesn't send, sell or share any data, because it can't connect to the internet at all. Your photos stay encrypted on your own phone. We never see them and have no way to get to them.</p>
+
+  <nav class="toc" aria-label="Contents">
+    <b>On this page</b>
+    <ol>
+      <li><a href="#promise">What we can promise</a></li>
+      <li><a href="#stores">What the app stores</a></li>
+      <li><a href="#doesnt">What the app doesn't do</a></li>
+      <li><a href="#permissions">Permissions</a></li>
+      <li><a href="#security">How your data is protected</a></li>
+      <li><a href="#hacked">If your phone is hacked</a></li>
+      <li><a href="#control">Your control over your data</a></li>
+      <li><a href="#pin">Forgotten PIN</a></li>
+      <li><a href="#website">This website</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#changes">Changes</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="promise">1. What we can promise</h2>
+  <p>We only promise what the app itself guarantees, and you can check each one:</p>
+  <ul>
+    <li><b>Your photos never leave your phone through NULL.</b> The app has no internet permission, so Android won't let it connect to anything.</li>
+    <li><b>We can't see your photos.</b> There is no server, no account and no copy anywhere but your phone.</li>
+    <li><b>Nobody can reset your PIN,</b> including us. That also means nobody can use a reset to get in.</li>
+    <li><b>Everything in the vault is encrypted</b> before it's written to storage.</li>
+    <li><b>No tracking of any kind.</b> No analytics, ads, crash reporting or third-party code that collects data.</li>
+  </ul>
+  <p>You can confirm the permissions yourself: on your phone under <i>Settings → Apps → NULL → Permissions</i>, or by running <code>aapt2 dump permissions</code> on the APK.</p>
+
+  <h2 id="stores">2. What the app stores, and where</h2>
+  <p>NULL stores the following only on your phone, inside storage that belongs to the app and that other apps can't read:</p>
+  <table>
+    <tbody>
+      <tr><td>Photos you take in NULL</td><td>Encrypted with AES-256, each with its own key</td></tr>
+      <tr><td>Small preview images</td><td>Encrypted the same way</td></tr>
+      <tr><td>Each photo's name, date and size</td><td>Kept in an encrypted list inside the vault</td></tr>
+      <tr><td>A count of wrong PIN attempts</td><td>A number only, used for the waiting time after wrong guesses</td></tr>
+      <tr><td>Hardware keys</td><td>Created in your phone's security chip; they can't be read or copied out by anyone, including NULL</td></tr>
+    </tbody>
+  </table>
+  <p>Your PIN is never stored, in any form that could be turned back into the PIN.</p>
+
+  <h2 id="doesnt">3. What the app doesn't do</h2>
+  <ul>
+    <li>No internet access, account or sign-up.</li>
+    <li>No analytics, advertising, crash reporting or third-party tracking code.</li>
+    <li>Photos taken in NULL aren't saved to your gallery and aren't visible to other apps.</li>
+    <li>NULL's data is excluded from Google backup and from phone-to-phone transfer tools.</li>
+    <li>NULL doesn't read your contacts, location, files, existing photos or anything else on your phone.</li>
+  </ul>
+
+  <h2 id="permissions">4. Permissions</h2>
+  <p><b>Camera</b> is the only permission NULL asks for. It's used only to take photos inside the app when you tap the shutter. If you refuse it, NULL can't take photos but nothing else changes.</p>
+
+  <h2 id="security">5. How your data is protected</h2>
+  <ul>
+    <li><b>Encryption:</b> every photo and preview is encrypted with AES-256-GCM under its own key. Any change to a stored file is detected, and NULL refuses to open it.</li>
+    <li><b>PIN tied to your phone:</b> your PIN is combined with a key held in your phone's security chip and then run through a slow calculation (PBKDF2, 250,000 rounds). Copying the vault files to another computer doesn't help anyone guess the PIN.</li>
+    <li><b>Wrong-PIN waits:</b> after 5 wrong PINs, NULL makes you wait (30 seconds, 1 minute, 5 minutes, 15 minutes, then 1 hour per try). Restarting the app doesn't reset the wait.</li>
+    <li><b>Auto-lock:</b> leaving the app locks the vault and wipes its key from memory.</li>
+    <li><b>Screen protection:</b> screenshots and screen recording of NULL are blocked, and the app-switcher preview is blank.</li>
+    <li><b>Real deletion:</b> deleting a photo destroys its key. NULL's internal files are re-locked under new hardware keys whenever they change, so older copies left in storage can't be opened.</li>
+  </ul>
+  <p>Some of these protections (the security-chip PIN key and re-locking) apply to vaults created with version 1.0.5 or later. A vault created with an earlier version keeps working, but making a new vault gives it these protections.</p>
+
+  <h2 id="hacked">6. If your phone is hacked</h2>
+  <p>We want to be clear about this rather than make a promise no app can keep.</p>
+  <h3>What still protects you</h3>
+  <ul>
+    <li>While NULL is closed, your photos are encrypted, and the key that opens them isn't in memory.</li>
+    <li>Files copied off your phone can't be opened without your PIN, and your PIN only works with your own phone's security chip.</li>
+    <li>NULL can't be used to send your photos anywhere: it has no internet permission.</li>
+  </ul>
+  <h3>What it can't protect against</h3>
+  <ul>
+    <li>Spyware with full control of your phone can record your PIN as you type it.</li>
+    <li>While a photo is open on screen, a fully compromised phone can read it.</li>
+    <li>Someone who knows your PIN can open the vault.</li>
+  </ul>
+  <p>No app can be more secure than the phone it runs on. Keep your phone updated, install apps only from sources you trust, and if you think your phone has been compromised, don't open NULL on it until the problem is fixed.</p>
+
+  <h2 id="control">7. Your control over your data</h2>
+  <p>You can delete any photo inside the app at any time. Uninstalling NULL, or clearing its data in Android settings, permanently removes the app and everything stored in it. Because we hold no copy of anything, we can't recover, export, correct or delete your data for you: it exists only on your phone, under your control.</p>
+
+  <h2 id="pin">8. Forgotten PIN</h2>
+  <p>There is no PIN reset. If you forget your PIN, your photos can't be recovered by anyone, including us. The same applies if you lose, reset or replace your phone: the vault can't be moved to another device.</p>
+
+  <h2 id="website">9. This website</h2>
+  <p>This site is a set of static pages hosted on GitHub Pages. It uses no cookies, analytics, tracking pixels, web fonts or outside services, and it collects nothing from you. GitHub, as the host, may keep standard server logs (such as IP addresses) for security; see <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. If you download the APK, the file is served by GitHub in the same way.</p>
+
+  <h2 id="children">10. Children</h2>
+  <p>NULL isn't directed at children under 13, and it collects no personal information from anyone.</p>
+
+  <h2 id="changes">11. Changes to this policy</h2>
+  <p>If this policy changes, the new version will be published on this page and shown in the app, with a new effective date.</p>
+
+  <h2 id="contact">12. Contact</h2>
+  <p>Questions about this policy: <span class="placeholder">[Contact Email]</span></p>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>NULL — The Minimal Vault · © 2026 <span class="placeholder">[Publisher Name]</span></span>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://github.com/codevilla0/null">Source</a>
+      <span>This site uses no cookies, trackers or outside services.</span>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

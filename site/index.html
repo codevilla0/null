@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NULL — The Minimal Vault</title>
+<meta name="description" content="A private camera and photo vault for Android. Photos are encrypted the moment you take them, never reach your gallery or the cloud, and the app has no internet permission.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="NULL — Photos that exist nowhere else">
+<meta property="og:description" content="Private camera and encrypted photo vault for Android. No account, no internet permission, no cloud.">
+<link rel="icon" href="assets/null-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/null-icon.png" alt="" width="30" height="30">NULL <small>The Minimal Vault</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="opt" href="#how">How it works</a>
+      <a class="opt" href="#safety">Safety</a>
+      <a class="opt" href="#faq">FAQ</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Android · Free · Offline</p>
+      <h1>Photos that exist nowhere else.</h1>
+      <p class="lede">NULL is a private camera and photo vault. Photos you take inside it are encrypted the moment you press the shutter. They never reach your gallery, the cloud, or any other app.</p>
+      <div class="actions">
+        <a class="btn primary" href="#download">Get NULL for Android</a>
+        <a class="btn" href="#safety">What it protects against</a>
+      </div>
+      <p class="fine">No account. No internet permission. No ads.</p>
+    </div>
+
+    <aside class="spec" aria-label="App facts">
+      <div class="spec-top">
+        <img src="assets/null-icon.png" alt="NULL app icon" width="52" height="52">
+        <div><b>NULL 1.0.5</b><span>plus.calc.vault</span></div>
+      </div>
+      <dl>
+        <dt>Permissions</dt><dd>Camera only</dd>
+        <dt>Internet access</dt><dd>None</dd>
+        <dt>Account</dt><dd>None</dd>
+        <dt>Encryption</dt><dd>AES-256-GCM, per photo</dd>
+        <dt>PIN check</dt><dd>Device hardware + PBKDF2</dd>
+        <dt>Cloud backup</dt><dd>Excluded</dd>
+        <dt>Trackers</dt><dd>0</dd>
+        <dt>Size</dt><dd>1.8 MB</dd>
+        <dt>Requires</dt><dd>Android 8.0+</dd>
+      </dl>
+      <div class="src">Permissions as reported by <code>aapt2 dump permissions</code> on the release APK.</div>
+    </aside>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Your gallery is not private.</h2>
+      <p>Every photo you take is saved to a shared folder. Other apps can ask to see it. Your phone's backup copies it to a server. A "hidden folder" is usually the same photo under a different name.</p>
+    </div>
+    <div class="cols-3">
+      <div><h3>Shared by default</h3><p>Any app you've given photo access can read your whole gallery.</p></div>
+      <div><h3>Copied by default</h3><p>Cloud backup uploads what you take, often without you noticing.</p></div>
+      <div><h3>Hidden isn't encrypted</h3><p>Renaming or moving a file doesn't lock it. Anyone who finds it can open it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The photo is taken inside the vault.</h2>
+      <p>Most vault apps move a photo in after it already exists in your gallery. NULL has its own camera, so there is never an ordinary copy to hide.</p>
+    </div>
+    <ol class="path">
+      <li><span class="n">01</span><h3>You press the shutter</h3><p>NULL's own camera takes the photo at full resolution.</p><span class="where">camera → memory</span></li>
+      <li><span class="n">02</span><h3>It stays in memory</h3><p>Nothing is written to your gallery, camera folder or cache.</p><span class="where">no file, no gallery</span></li>
+      <li><span class="n">03</span><h3>It's encrypted</h3><p>AES-256 with a key made just for this photo. The unencrypted bytes are then wiped.</p><span class="where">1 photo = 1 key</span></li>
+      <li><span class="n">04</span><h3>It's stored privately</h3><p>Saved under a random name in storage only NULL can read. Opening it takes your PIN.</p><span class="where">app-private storage</span></li>
+    </ol>
+    <p class="note">Your PIN is never stored. On your phone it's first combined with a key locked inside the phone's security chip, then run through a slow calculation (PBKDF2, 250,000 rounds). The result only unlocks the vault on this one phone.</p>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What NULL protects against, and what it can't.</h2>
+      <p>No app can promise to be safe from everything, so here's exactly what NULL does in each situation.</p>
+    </div>
+
+    <div class="table-scroll">
+      <table class="threats">
+        <thead><tr><th>Situation</th><th>Result</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Another app on your phone tries to see your photos</td>
+            <td><span class="verdict yes">Protected</span></td>
+            <td>Android keeps NULL's storage private to NULL. Photos are never added to the gallery, so photo pickers in other apps find nothing.</td>
+          </tr>
+          <tr>
+            <td>Someone copies NULL's files off your phone</td>
+            <td><span class="verdict yes">Protected</span></td>
+            <td>Every file is encrypted. The PIN is tied to a key inside your phone's security chip that can't be copied out, so the files can't be cracked on another computer.</td>
+          </tr>
+          <tr>
+            <td>Your phone is lost or stolen</td>
+            <td><span class="verdict yes">Protected</span></td>
+            <td>The vault locks the moment you leave the app. Opening it needs your PIN, which isn't stored anywhere.</td>
+          </tr>
+          <tr>
+            <td>Someone tries PIN after PIN</td>
+            <td><span class="verdict yes">Slowed down</span></td>
+            <td>After 5 wrong PINs NULL makes them wait: 30 seconds, 1 minute, 5 minutes, 15 minutes, then 1 hour per try. Restarting the app doesn't reset this. On a normal phone, trying every 6-digit PIN would take over 100 years; even with root access to your phone it's still slow, one guess at a time on that phone.</td>
+          </tr>
+          <tr>
+            <td>Cloud backup or a server breach</td>
+            <td><span class="verdict yes">Protected</span></td>
+            <td>NULL has no internet permission and its data is excluded from Google backup and phone-to-phone transfer. There is no server to breach.</td>
+          </tr>
+          <tr>
+            <td>Someone recovers a photo you deleted</td>
+            <td><span class="verdict yes">Protected</span></td>
+            <td>Deleting a photo destroys its key. Older copies of NULL's internal files are re-locked under new hardware keys each time they change, so leftovers on storage can't be opened.</td>
+          </tr>
+          <tr>
+            <td>Screenshots, screen recording, app switcher</td>
+            <td><span class="verdict yes">Protected</span></td>
+            <td>Android is told to block capture of NULL's screen, and the app switcher shows a blank preview.</td>
+          </tr>
+          <tr>
+            <td>Someone forces you to open the app</td>
+            <td><span class="verdict part">Partly</span></td>
+            <td>An optional duress PIN opens a separate vault. It hides <em>what</em> your real photos are, not that the app holds more data: your phone's storage settings show the total.</td>
+          </tr>
+          <tr class="no-row">
+            <td>Your phone has spyware while you use NULL</td>
+            <td><span class="verdict no">Not protected</span></td>
+            <td>Malware that controls your phone can watch you type the PIN and see photos while they're on screen. See below.</td>
+          </tr>
+          <tr class="no-row">
+            <td>Someone knows your PIN</td>
+            <td><span class="verdict no">Not protected</span></td>
+            <td>The PIN is the key. Choose one that isn't your birthday or 123456.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout" id="hacked">
+      <div>
+        <h3>If your phone is hacked, this still holds</h3>
+        <ul>
+          <li>While NULL is closed, your photos are encrypted, and the key to them isn't in memory.</li>
+          <li>Files copied off the phone are useless without your PIN, and the PIN only works on your phone's own security chip.</li>
+          <li>NULL itself can't be used to send anything out: it has no internet permission.</li>
+          <li>Without root access, malware can't reset the wrong-PIN waits. Even with root, it can only guess slowly, one PIN at a time on your phone.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>And this it can't stop</h3>
+        <ul>
+          <li>Spyware with full control of the phone can record the PIN as you type it.</li>
+          <li>While a photo is open on screen, a fully compromised phone can read it.</li>
+          <li>No app can be more secure than the phone it runs on.</li>
+        </ul>
+        <p class="fine tight-top">Keep your phone updated, only install apps from places you trust, and if you think your phone has been compromised, don't open NULL on it until it's fixed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cloud">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The safest server is no server.</h2>
+      <p>Cloud storage is convenient, and that convenience is the trade-off. NULL makes the opposite choice.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="compare">
+        <thead><tr><th></th><th>Typical cloud or vault apps</th><th>NULL</th></tr></thead>
+        <tbody>
+          <tr><td>Where photos start</td><td>Your gallery, then moved</td><td>Inside NULL's camera</td></tr>
+          <tr><td>Where they live</td><td>Often a company's servers</td><td>Only your phone</td></tr>
+          <tr><td>Permissions</td><td>Often storage or "all files"</td><td>Camera only</td></tr>
+          <tr><td>Account</td><td>Email sign-up</td><td>None</td></tr>
+          <tr><td>Password recovery</td><td>Reset by email, so someone else can unlock it</td><td>None, by design</td></tr>
+          <tr><td>Deleting</td><td>File removed</td><td>File removed and its key destroyed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">"Typical" describes common patterns, not any one product. Check any app's permissions yourself before trusting it, including this one.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Everything it does. Nothing it doesn't.</h2>
+      <p>A short list, on purpose.</p>
+    </div>
+    <ul class="features">
+      <li><b>Built-in camera</b><span>Full-resolution photos, front and back lens.</span></li>
+      <li><b>Encrypted gallery</b><span>Photos are decrypted only in memory, only while you look at them.</span></li>
+      <li><b>PIN lock</b><span>Six digits or more, with growing waits after wrong guesses.</span></li>
+      <li><b>Auto-lock</b><span>Leave the app and it locks. The key is wiped from memory.</span></li>
+      <li><b>Duress PIN (optional)</b><span>A second PIN that opens a separate vault.</span></li>
+      <li><b>Screenshot block</b><span>No screenshots, no screen recording, blank app-switcher preview.</span></li>
+      <li><b>Real delete</b><span>Deleting a photo destroys the key that could open it.</span></li>
+      <li><b>Fully offline</b><span>No internet permission, no account, no trackers.</span></li>
+    </ul>
+    <p class="later">Not built yet: video, albums, importing existing photos, fingerprint unlock, an iPhone version.</p>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What NULL can't do.</h2>
+      <p>Read this before you trust it with something you can't lose.</p>
+    </div>
+    <ol class="limits">
+      <li><span><b>A forgotten PIN means lost photos.</b> There is no reset, and nobody can recover them, including us.</span></li>
+      <li><span><b>No backup.</b> If you lose, reset or replace your phone, the photos are gone. The vault can't be moved to another phone.</span></li>
+      <li><span><b>It only protects what's inside it.</b> A copy taken with your normal camera, or shared to another app, is outside NULL.</span></li>
+      <li><span><b>It can't protect against a hacked phone while you're using it,</b> or against someone who knows your PIN.</span></li>
+      <li><span><b>It's a privacy tool, not a guarantee against every attacker.</b></span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2>Questions</h2><p></p></div>
+    <div class="faq">
+      <details><summary>Is NULL free?</summary><p>Yes. No ads, no subscription, no in-app purchases.</p></details>
+      <details><summary>Does NULL need internet?</summary><p>No. It doesn't have internet permission at all, so Android blocks it from sending anything.</p></details>
+      <details><summary>Will my photos show up in my gallery or Google Photos?</summary><p>No. They exist only inside NULL.</p></details>
+      <details><summary>Are my photos safe if my phone gets hacked?</summary><p>Partly. Files copied off the phone can't be opened, and while NULL is closed there's no key in memory to steal. But spyware with full control of your phone can record your PIN as you type it and see photos while they're on screen. No app can fully protect you on a compromised phone. See <a href="#hacked">what still holds</a>.</p></details>
+      <details><summary>What if I forget my PIN?</summary><p>The photos can't be recovered. There's no reset.</p></details>
+      <details><summary>What happens if I uninstall NULL?</summary><p>The app and every photo in it are deleted from your phone.</p></details>
+      <details><summary>What is the duress PIN?</summary><p>An optional second PIN that opens a separate vault, so you can open the app without showing your real photos. Put some ordinary photos in it so it looks used: your phone's storage settings count both vaults.</p></details>
+      <details><summary>Can I move my existing photos in?</summary><p>Not yet. For now NULL is for photos you take inside it.</p></details>
+      <details><summary>Is there an iPhone version?</summary><p>Not yet.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap download">
+    <div>
+      <p class="eyebrow">Android 8.0 or newer</p>
+      <h2>Take a photo that stays yours.</h2>
+      <p class="lede">NULL isn't on the Play Store yet. You can install the signed APK directly.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/codevilla0/null/releases/download/v1.0.5/NULL-1.0.5.apk">Download NULL 1.0.5 (APK, 1.8 MB)</a>
+        <a class="btn" href="https://github.com/codevilla0/null/releases">All releases</a>
+      </div>
+      <p class="fine">Android will ask you to allow installs from your browser. Turn that setting off again afterwards.</p>
+    </div>
+    <div class="verify">
+      <h3>Check the file before installing</h3>
+      <p>The SHA-256 of <code>NULL-1.0.5.apk</code> should be:</p>
+      <p class="hash">a3c7e7452a1e5c8518325fba7f4a7bc9385daf40b95021a3853d3ed9389b9400</p>
+      <p>On a computer:</p>
+<pre>shasum -a 256 NULL-1.0.5.apk</pre>
+      <p class="flush">Signing certificate SHA-256:</p>
+      <p class="hash flush">3b09ab3ac1070bf50dc36137dd10e4c3842b94f5249f15eeb7408a1e7074e665</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>NULL — The Minimal Vault · © 2026 <span class="placeholder">[Publisher Name]</span></span>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://github.com/codevilla0/null">Source</a>
+      <span>This site uses no cookies, trackers or outside services.</span>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
