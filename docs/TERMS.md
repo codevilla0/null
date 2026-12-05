@@ -35,4 +35,5 @@ These terms may be updated. The current version is always available in the app. 
 These terms are governed by the laws of [Jurisdiction].
 
 ## Contact
-[Contact Email]
+Email: niteshjhauiux@yahoo.com
+Phone: 8390569833

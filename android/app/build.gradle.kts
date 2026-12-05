@@ -21,8 +21,8 @@ android {
         applicationId = "plus.calc.vault"
         minSdk = 26 // Keystore StrongBox/GCM and scoped storage behave consistently from here up
         targetSdk = 34
-        versionCode = 6
-        versionName = "1.0.5"
+        versionCode = 7
+        versionName = "1.0.6"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         sourceSets["main"].kotlin.srcDir("src/main/kotlin")
         sourceSets["androidTest"].kotlin.srcDir("src/androidTest/kotlin")

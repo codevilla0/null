@@ -191,7 +191,7 @@ without showing your real photos. Add some ordinary photos to it: the app's tota
 
 **Is there an iPhone version?** Not yet.
 
-**Who makes NULL?** [Publisher Name]. Contact: [Contact Email].
+**Who makes NULL?** [Publisher Name]. Contact: niteshjhauiux@yahoo.com, 8390569833.
 
 ---
 
@@ -206,7 +206,7 @@ without showing your real photos. Add some ordinary photos to it: the app's tota
 ---
 
 ## Footer
-NULL — The Minimal Vault · Privacy Policy · Terms & Conditions · [Contact Email] · © 2026 [Publisher Name]
+NULL — The Minimal Vault · Privacy Policy · Terms & Conditions · niteshjhauiux@yahoo.com · 8390569833 · © 2026 [Publisher Name]
 
 ---
 
