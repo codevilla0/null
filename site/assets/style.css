@@ -247,3 +247,5 @@ table.compare td:last-child { font-weight: 600; }
 /* Spacing helpers (inline styles are blocked by the CSP) */
 .tight-top { margin-top: 12px; }
 .flush { margin: 0; }
+.btn.is-soon { cursor: default; opacity: .75; }
+.download:has(> :only-child) { grid-template-columns: 1fr; }
